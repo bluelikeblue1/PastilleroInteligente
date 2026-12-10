@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar toma</title>
+</head>
+
+<body>
+
+    <h1>Editar toma de medicación</h1>
+
+    <form method="post"
+          th:object="${toma}"
+          th:action="@{/tomas/actualizar/{id}(id=${toma.id})}">
+
+        <p>
+            ID de la toma:
+            <span th:text="*{id}"></span>
+        </p>
+
+        <div>
+            <label for="medicamento">Medicamento:</label>
+            <input type="text"
+                   id="medicamento"
+                   th:field="*{medicamento}"
+                   required>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="horaProgramada">Hora programada:</label>
+            <input type="time"
+                   id="horaProgramada"
+                   th:field="*{horaProgramada}"
+                   required>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="estado">Estado:</label>
+            <input type="text"
+                   id="estado"
+                   th:field="*{estado}"
+                   required>
+        </div>
+
+        <br>
+
+        <button type="submit">Guardar cambios</button>
+
+        <a th:href="@{/tomas}">
+            Cancelar / Volver al listado
+        </a>
+
+    </form>
+
+</body>
+</html>
