@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Añadir toma</title>
+</head>
+<body>
+    <h1>Registrar nueva toma</h1>
+
+    <form th:action="@{/tomas/guardar}" th:object="${toma}" method="post">
+        <div>
+            <label for="medicamento">Medicamento:</label>
+            <input type="text" id="medicamento" th:field="*{medicamento}" placeholder="Ej: Paracetamol" required>
+        </div>
+
+        <div>
+            <label for="horaProgramada">Hora programada:</label>
+            <input type="time" id="horaProgramada" th:field="*{horaProgramada}" required>
+        </div>
+
+        <div>
+            <label for="estado">Estado:</label>
+            <select id="estado" th:field="*{estado}" required>
+                <option value="">-- Selecciona un estado --</option>
+                <option value="PENDIENTE">PENDIENTE</option>
+                <option value="TOMADA">TOMADA</option>
+                <option value="OMITIDA">OMITIDA</option>
+            </select>
+        </div>
+
+        <button type="submit">Guardar toma</button>
+        <a th:href="@{/tomas}">Volver al listado</a>
+    </form>
+</body>
+</html>
