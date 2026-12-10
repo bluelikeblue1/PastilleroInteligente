@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastillero Inteligente - Tomas</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .contenedor {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #23395d;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #eaf0f8;
+        }
+
+        .boton {
+            display: inline-block;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .nuevo { background: #198754; }
+        .editar { background: #0d6efd; }
+        .eliminar { background: #dc3545; }
+
+        form {
+            display: inline;
+        }
+    </style>
+</head>
+
+<body>
+<div class="contenedor">
+
+    <h1>Pastillero Inteligente</h1>
+    <p>Gestión de tomas de medicación</p>
+
+    <a class="boton nuevo" th:href="@{/tomas/nueva}">
+        + Nueva toma
+    </a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Medicamento</th>
+            <th>Hora programada</th>
+            <th>Estado</th>
+            <th>Operaciones</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="toma : ${tomas}">
+            <td th:text="${toma.id}"></td>
+            <td th:text="${toma.medicamento}"></td>
+            <td th:text="${toma.horaProgramada}"></td>
+            <td th:text="${toma.estado}"></td>
+
+            <td>
+                <a class="boton editar"
+                   th:href="@{/tomas/editar/{id}(id=${toma.id})}">
+                    Editar
+                </a>
+
+                <form th:action="@{/tomas/eliminar/{id}(id=${toma.id})}"
+                      method="post">
+                    <button class="boton eliminar"
+                            type="submit"
+                            onclick="return confirm('¿Eliminar esta toma?')">
+                        Eliminar
+                    </button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p th:if="${#lists.isEmpty(tomas)}">
+        No hay tomas registradas todavía.
+    </p>
+
+</div>
+</body>
+</html>
